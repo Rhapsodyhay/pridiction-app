@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "outline-variant": "#3d4a38",
+                        "on-primary-fixed": "#002200",
+                        "tertiary-fixed": "#ffdcc3",
+                        "on-error-container": "#ffdad6",
+                        "on-background": "#e2e2e8",
+                        "surface-container-highest": "#333539",
+                        "on-secondary-fixed-variant": "#004493",
+                        "on-tertiary-fixed-variant": "#6e3900",
+                        "tertiary-fixed-dim": "#ffb77d",
+                        "on-primary": "#003a01",
+                        "secondary-container": "#4a8eff",
+                        "secondary-fixed": "#d8e2ff",
+                        "surface-tint": "#54e245",
+                        "background": "#111318",
+                        "inverse-primary": "#006e03",
+                        "outline": "#87957f",
+                        "tertiary": "#ffb77d",
+                        "on-tertiary-container": "#482400",
+                        "on-secondary": "#002e68",
+                        "primary-container": "#00ad08",
+                        "on-primary-fixed-variant": "#005301",
+                        "on-secondary-fixed": "#001a41",
+                        "surface-dim": "#111318",
+                        "on-primary-container": "#003601",
+                        "on-tertiary": "#4d2600",
+                        "primary-fixed": "#76ff63",
+                        "surface-container": "#1e2024",
+                        "primary-fixed-dim": "#54e245",
+                        "secondary-fixed-dim": "#adc7ff",
+                        "surface-container-low": "#1a1c20",
+                        "surface-container-high": "#282a2e",
+                        "on-tertiary-fixed": "#2f1500",
+                        "on-surface-variant": "#bccbb4",
+                        "error-container": "#93000a",
+                        "secondary": "#adc7ff",
+                        "inverse-on-surface": "#2f3035",
+                        "tertiary-container": "#e07a00",
+                        "inverse-surface": "#e2e2e8",
+                        "on-secondary-container": "#00285b",
+                        "on-error": "#690005",
+                        "surface": "#111318",
+                        "surface-container-lowest": "#0c0e12",
+                        "surface-bright": "#37393e",
+                        "primary": "#54e245",
+                        "on-surface": "#e2e2e8",
+                        "error": "#ffb4ab",
+                        "surface-variant": "#333539"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .confidence-gradient {
+            background: linear-gradient(90deg, #54E245 0%, #00AD08 100%);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes pulse-dot {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.5; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pulse-dot {
+            animation: pulse-dot 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary/30">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-6 h-16 fixed top-0 z-50 bg-[#111318]">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#54E245]" data-icon="monitoring">monitoring</span>
+<h1 class="font-['Space_Grotesk'] font-bold tracking-tighter uppercase text-xl font-black text-[#54E245] tracking-[-0.02em]">KINETIC</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-400 hover:opacity-80 transition-opacity cursor-pointer" data-icon="search">search</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant hover:opacity-80 transition-opacity cursor-pointer active:scale-95 duration-200">
+<img alt="User profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSUKQ04n-1cWxTGg_EhmGFlrEIfHbZq7I-zk8H6n8-WrM_EnnF66L7520uQ04KpnYY_krYGK6187U5ygSxO6X9H0t0BxIFB9y22Jwv7otB0VZxhvIxhrjSmJKh49pau3gYCrwKYe1UvWAgM955M_UNpXGHht9bf3Y1XOAuRX3YTMf-ENydwNh_qjSO2yrI4h-nYpbcq125YqoENd_FmMHfbYdViLio4ba6gVqKXin6Q4GbpS6nFQGnGqQuNjE7V1U1KFwxZgLBb7i_"/>
+</div>
+</div>
+</header>
+<main class="pt-20 pb-32 px-4 md:px-8 max-w-7xl mx-auto space-y-8">
+<!-- Bankroll Tracker Widget (NEW) -->
+<section class="grid grid-cols-2 gap-3">
+<div class="bg-surface-container-low p-4 rounded-xl border border-white/5">
+<div class="flex justify-between items-center mb-1">
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Wallet Balance</span>
+<span class="material-symbols-outlined text-primary text-xs" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<div class="text-lg font-headline font-black">₦45,250.00</div>
+<div class="text-[10px] text-primary font-bold mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[10px]" data-icon="trending_up">trending_up</span> +14.2% today
+                </div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl border border-white/5">
+<div class="flex justify-between items-center mb-1">
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Rec. Stake</span>
+<span class="material-symbols-outlined text-tertiary text-xs" data-icon="calculate">calculate</span>
+</div>
+<div class="text-lg font-headline font-black">₦2,260.00</div>
+<div class="text-[10px] text-on-surface-variant font-medium mt-1">5% Bankroll (Unit Size)</div>
+</div>
+</section>
+<!-- Today's High Probability Section -->
+<section>
+<div class="flex justify-between items-end mb-4">
+<div>
+<h2 class="font-headline text-xl font-bold tracking-tight text-on-surface">High Probability</h2>
+<p class="text-on-surface-variant text-[10px] font-medium uppercase tracking-widest mt-0.5">Top algorithmic picks</p>
+</div>
+<button class="text-primary font-label text-xs font-bold uppercase tracking-wider">View All</button>
+</div>
+<div class="flex gap-4 overflow-x-auto pb-2 no-scrollbar -mx-4 px-4">
+<div class="min-w-[280px] flex-shrink-0 bg-surface-container-high p-4 rounded-xl border border-white/5 relative">
+<div class="absolute top-2 right-2">
+<span class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-0.5 rounded-sm uppercase tracking-tighter">Live</span>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-center px-2">
+<div class="flex flex-col items-center gap-1 w-1/3">
+<img alt="MUN" class="w-10 h-10 rounded-full bg-surface-container-lowest p-1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4qUfeW5SREaXJxd01FuZTcj7faYIsDIBaXREdz9iLYRdqUrU-HJmQ7Uuy78VRe3HBIbXVAOems_GgwjIaU_RF5En2Xh2X9idPkxQFCY1RTVpQjRXkRYG25NsbbZxCils6hzFZ_v0OXNcMFB75Kcp6zrif2hQnTFqGz0fZbmcL8OERtHCNY1ViDxAR6Y7tAvQYNvmkb0GwxXImjrOgCP5_zm9IE4uYOCT4FD2RBbY-Jwj0hhf0TIcnhjkSfm8IgmeReeWNtPGeeBuF"/>
+<span class="text-[10px] font-bold">MUN</span>
+</div>
+<div class="text-on-surface-variant font-headline italic text-xs">VS</div>
+<div class="flex flex-col items-center gap-1 w-1/3">
+<img alt="LIV" class="w-10 h-10 rounded-full bg-surface-container-lowest p-1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUCstpDw8a3PimWNGihZFYFSxalzICzHGx7Tsc7g7goLHH_7RWQvzK8Cl7LGjc_doqZppnVM47nF51f65voh1bVj8JbIrkCX70mk9xKkAPiFzANqNaObqrsaTjjAsq07gTXAq4Fif59yrUo6btWQzTeP2ilg8cKferTrOWXTBkxEsmeWoLPAOpv62-KcQTGjVOcgTExzKOBfx_cCyuY-C5lohHM1i--vZ2KLe9iS8mRgNu8oY8iaFIitczI8LJE5Uq4_SmvY33sW1T"/>
+<span class="text-[10px] font-bold">LIV</span>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-end mb-1.5">
+<span class="text-[9px] font-bold uppercase tracking-widest text-on-surface-variant">Confidence</span>
+<span class="text-primary font-headline font-bold text-lg">92%</span>
+</div>
+<div class="h-1 w-full bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full confidence-gradient w-[92%]"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="min-w-[280px] flex-shrink-0 bg-surface-container-high p-4 rounded-xl border border-white/5">
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-center px-2">
+<div class="flex flex-col items-center gap-1 w-1/3">
+<img alt="LAL" class="w-10 h-10 rounded-full bg-surface-container-lowest p-1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOEc_bNa5TNKBipc8xY4pTkVRwUCmuh1ALg0BXFzozxyJAF879iQ4LwXowC7QyXUvH0wGT3Xeuhv3U5owQdoO8fxz7zdbWkbYVOOqMl22vNnBvlbyl2CWzijj_mq3KNRRd-Vqxfr2v25A5aXqNIBXe5wCgSsi0Sdws7KOE0lJWG6FrdjsF92Yha9-HxOSanqlshfIf2qcbsz0B61xfnI-7CGzSRcIgsuP4vAj84R3ogvA1tPhUzaUj6q_S0Y-4dczhbp8K6bGNtewl"/>
+<span class="text-[10px] font-bold">LAL</span>
+</div>
+<div class="text-on-surface-variant font-headline italic text-xs">VS</div>
+<div class="flex flex-col items-center gap-1 w-1/3">
+<img alt="BOS" class="w-10 h-10 rounded-full bg-surface-container-lowest p-1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGeLvKgCRb58NZ4m833iaTiwIM2HpgRGI-5FO_K3MhKGQ2iRmTpMwch9W5QHFgx-2Ekq-Ue4wi-RNgAfS0eYV6pFJOCBa_3HTqER7EorEjxeFrLNVrWnv-UlgRMJD0MSMz5oEXhoIygGblG8Ej_ai9UmOplZcOval57ssMQtsE0PxgGJ0e-J5OmpW6wyMjOWJbHXn3bsUUff7BzZVsCDrqv26Cvfc2HhLMI9FFLsxaopfhfdHRGZRKUwzWUOvrh6icmskQ3VJ6wZRH"/>
+<span class="text-[10px] font-bold">BOS</span>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-end mb-1.5">
+<span class="text-[9px] font-bold uppercase tracking-widest text-on-surface-variant">Confidence</span>
+<span class="text-primary font-headline font-bold text-lg">88%</span>
+</div>
+<div class="h-1 w-full bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full confidence-gradient w-[88%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Live Signal Feed (NEW) -->
+<section>
+<div class="flex items-center gap-2 mb-4">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-red-600"></span>
+</span>
+<h3 class="font-headline text-sm font-bold uppercase tracking-widest text-on-surface">Live Algorithmic Locks</h3>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-white/5 divide-y divide-white/5 overflow-hidden">
+<div class="p-3 flex justify-between items-center bg-primary/5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-xs" data-icon="timer">timer</span>
+</div>
+<div>
+<div class="text-xs font-bold">Over 1.5 Goals <span class="text-primary">@ 1.62</span></div>
+<div class="text-[9px] text-on-surface-variant uppercase">Arsenal vs Fulham • 72'</div>
+</div>
+</div>
+<span class="text-[10px] font-bold text-primary animate-pulse-dot">LOCKING...</span>
+</div>
+<div class="p-3 flex justify-between items-center">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-xs" data-icon="sports_soccer">sports_soccer</span>
+</div>
+<div>
+<div class="text-xs font-bold">Next Goal: Napoli <span class="text-primary">@ 2.10</span></div>
+<div class="text-[9px] text-on-surface-variant uppercase">Napoli vs Lazio • 48'</div>
+</div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">NEW</span>
+</div>
+<div class="p-3 flex justify-between items-center">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-xs" data-icon="sports_basketball">sports_basketball</span>
+</div>
+<div>
+<div class="text-xs font-bold">U 224.5 Pts <span class="text-primary">@ 1.88</span></div>
+<div class="text-[9px] text-on-surface-variant uppercase">Warriors vs Suns • Q3</div>
+</div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">5M AGO</span>
+</div>
+</div>
+</section>
+<!-- Quick-Parlay Builder & Market Heatmap (NEW GRID) -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Quick-Parlay Builder -->
+<div class="bg-surface-container-high p-5 rounded-xl border-2 border-primary/20 relative overflow-hidden flex flex-col justify-between">
+<div class="absolute -top-4 -right-4 w-24 h-24 bg-primary/10 rounded-full blur-2xl"></div>
+<div>
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">System AI Suggested</h4>
+<h3 class="font-headline text-lg font-black tracking-tighter">DAILY POWER PARLAY</h3>
+</div>
+<div class="text-right">
+<div class="text-xl font-headline font-black text-primary">12.45</div>
+<div class="text-[9px] font-bold text-on-surface-variant uppercase">Total Odds</div>
+</div>
+</div>
+<div class="space-y-2 mb-6">
+<div class="flex items-center justify-between text-[11px] p-2 bg-surface-container rounded-lg border border-white/5">
+<span class="font-medium">Real Madrid ML</span>
+<span class="text-primary font-bold">1.55</span>
+</div>
+<div class="flex items-center justify-between text-[11px] p-2 bg-surface-container rounded-lg border border-white/5">
+<span class="font-medium">Man City Over 2.5</span>
+<span class="text-primary font-bold">1.90</span>
+</div>
+<div class="flex items-center justify-between text-[11px] p-2 bg-surface-container rounded-lg border border-white/5">
+<span class="font-medium">Lakers +4.5 Spread</span>
+<span class="text-primary font-bold">4.20</span>
+</div>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary font-bold py-3 rounded-xl flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="add_shopping_cart">add_shopping_cart</span>
+                    ADD TO SPORTYBET SLIP
+                </button>
+</div>
+<!-- Market Heatmap -->
+<div class="bg-surface-container-low p-5 rounded-xl border border-white/5">
+<div class="flex justify-between items-center mb-6">
+<div>
+<h4 class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Market Heatmap</h4>
+<h3 class="font-headline text-sm font-bold">SPORTYBET LIQUIDITY</h3>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="analytics">analytics</span>
+</div>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-[10px] font-bold uppercase mb-2">
+<span>Premier League</span>
+<span class="text-primary">82% Volume</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden flex">
+<div class="h-full bg-primary w-[82%]"></div>
+<div class="h-full bg-surface-container-highest w-[18%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[10px] font-bold uppercase mb-2 text-on-surface-variant">
+<span>NBA Markets</span>
+<span>64% Volume</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden flex">
+<div class="h-full bg-primary/60 w-[64%]"></div>
+<div class="h-full bg-surface-container-highest w-[36%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[10px] font-bold uppercase mb-2 text-on-surface-variant">
+<span>Champions League</span>
+<span>45% Volume</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden flex">
+<div class="h-full bg-primary/40 w-[45%]"></div>
+<div class="h-full bg-surface-container-highest w-[55%]"></div>
+</div>
+</div>
+</div>
+<p class="text-[9px] text-on-surface-variant mt-6 leading-tight italic">
+                    *Analyzing real-time betting volume spikes for market inefficiency detection.
+                </p>
+</div>
+</section>
+<!-- Performance Summary -->
+<section class="bg-surface-container-low p-6 rounded-xl border border-white/5">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="font-headline text-lg font-bold tracking-tight text-on-surface uppercase">Analytic Performance</h3>
+<p class="text-[10px] text-on-surface-variant font-medium tracking-widest">7-DAY HISTORICAL DATA</p>
+</div>
+<div class="text-right">
+<div class="text-primary font-headline text-2xl font-bold">78%</div>
+<div class="text-[10px] text-on-surface-variant uppercase tracking-widest text-right">Win Rate</div>
+</div>
+</div>
+<!-- Custom Bar Chart UI -->
+<div class="flex items-end justify-between h-32 gap-1.5 pt-4">
+<div class="flex flex-col items-center gap-2 flex-1"><div class="w-full flex flex-col gap-0.5 justify-end h-full"><div class="bg-primary rounded-t-sm w-full h-[60%]"></div><div class="bg-tertiary-container rounded-b-sm w-full h-[20%] opacity-20"></div></div><span class="text-[8px] font-bold text-on-surface-variant">MON</span></div>
+<div class="flex flex-col items-center gap-2 flex-1"><div class="w-full flex flex-col gap-0.5 justify-end h-full"><div class="bg-primary rounded-t-sm w-full h-[45%]"></div><div class="bg-tertiary-container rounded-b-sm w-full h-[35%] opacity-20"></div></div><span class="text-[8px] font-bold text-on-surface-variant">TUE</span></div>
+<div class="flex flex-col items-center gap-2 flex-1"><div class="w-full flex flex-col gap-0.5 justify-end h-full"><div class="bg-primary rounded-t-sm w-full h-[80%]"></div><div class="bg-tertiary-container rounded-b-sm w-full h-[10%] opacity-20"></div></div><span class="text-[8px] font-bold text-on-surface-variant">WED</span></div>
+<div class="flex flex-col items-center gap-2 flex-1"><div class="w-full flex flex-col gap-0.5 justify-end h-full"><div class="bg-primary rounded-t-sm w-full h-[55%]"></div><div class="bg-tertiary-container rounded-b-sm w-full h-[25%] opacity-20"></div></div><span class="text-[8px] font-bold text-on-surface-variant">THU</span></div>
+<div class="flex flex-col items-center gap-2 flex-1"><div class="w-full flex flex-col gap-0.5 justify-end h-full"><div class="bg-primary rounded-t-sm w-full h-[70%]"></div><div class="bg-tertiary-container rounded-b-sm w-full h-[15%] opacity-20"></div></div><span class="text-[8px] font-bold text-on-surface-variant">FRI</span></div>
+<div class="flex flex-col items-center gap-2 flex-1"><div class="w-full flex flex-col gap-0.5 justify-end h-full"><div class="bg-primary rounded-t-sm w-full h-[90%]"></div><div class="bg-tertiary-container rounded-b-sm w-full h-[5%] opacity-20"></div></div><span class="text-[8px] font-bold text-on-surface-variant">SAT</span></div>
+<div class="flex flex-col items-center gap-2 flex-1"><div class="w-full flex flex-col gap-0.5 justify-end h-full"><div class="bg-primary rounded-t-sm w-full h-[65%]"></div><div class="bg-tertiary-container rounded-b-sm w-full h-[20%] opacity-20"></div></div><span class="text-[8px] font-bold text-on-surface-variant">SUN</span></div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 h-20 pb-safe bg-[#111318]/80 backdrop-blur-xl border-t border-white/5 shadow-[0_-4px_20px_rgba(84,226,69,0.06)]">
+<a class="flex flex-col items-center justify-center text-[#54E245] bg-[#54E245]/10 rounded-xl py-1 px-3 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-[#54E245] transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider">Analysis</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-[#54E245] transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="lightbulb">lightbulb</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider">Insights</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-[#54E245] transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider">History</span>
+</a>
+</nav>
+</body>
+</html>

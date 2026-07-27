@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KINETIC | Algorithm Insights</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&amp;family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "outline-variant": "#3d4a38",
+                        "on-primary-fixed": "#002200",
+                        "tertiary-fixed": "#ffdcc3",
+                        "on-error-container": "#ffdad6",
+                        "on-background": "#e2e2e8",
+                        "surface-container-highest": "#333539",
+                        "on-secondary-fixed-variant": "#004493",
+                        "on-tertiary-fixed-variant": "#6e3900",
+                        "tertiary-fixed-dim": "#ffb77d",
+                        "on-primary": "#003a01",
+                        "secondary-container": "#4a8eff",
+                        "secondary-fixed": "#d8e2ff",
+                        "surface-tint": "#54e245",
+                        "background": "#111318",
+                        "inverse-primary": "#006e03",
+                        "outline": "#87957f",
+                        "tertiary": "#ffb77d",
+                        "on-tertiary-container": "#482400",
+                        "on-secondary": "#002e68",
+                        "primary-container": "#00ad08",
+                        "on-primary-fixed-variant": "#005301",
+                        "on-secondary-fixed": "#001a41",
+                        "surface-dim": "#111318",
+                        "on-primary-container": "#003601",
+                        "on-tertiary": "#4d2600",
+                        "primary-fixed": "#76ff63",
+                        "surface-container": "#1e2024",
+                        "primary-fixed-dim": "#54e245",
+                        "secondary-fixed-dim": "#adc7ff",
+                        "surface-container-low": "#1a1c20",
+                        "surface-container-high": "#282a2e",
+                        "on-tertiary-fixed": "#2f1500",
+                        "on-surface-variant": "#bccbb4",
+                        "error-container": "#93000a",
+                        "secondary": "#adc7ff",
+                        "inverse-on-surface": "#2f3035",
+                        "tertiary-container": "#e07a00",
+                        "inverse-surface": "#e2e2e8",
+                        "on-secondary-container": "#00285b",
+                        "on-error": "#690005",
+                        "surface": "#111318",
+                        "surface-container-lowest": "#0c0e12",
+                        "surface-bright": "#37393e",
+                        "primary": "#54e245",
+                        "on-surface": "#e2e2e8",
+                        "error": "#ffb4ab",
+                        "surface-variant": "#333539"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .kinetic-gradient {
+            background: linear-gradient(180deg, #54E245 0%, #00AD08 100%);
+        }
+        .glass-panel {
+            background: rgba(30, 32, 36, 0.8);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar Component -->
+<header class="flex justify-between items-center w-full px-6 h-16 fixed top-0 z-50 bg-[#111318]">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#54E245]" data-icon="monitoring">monitoring</span>
+<h1 class="font-['Space_Grotesk'] font-bold tracking-tighter uppercase text-xl text-[#54E245] tracking-[-0.02em]">KINETIC</h1>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden hover:opacity-80 transition-opacity active:scale-95 duration-200 cursor-pointer">
+<img alt="User Profile" data-alt="User profile avatar circle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_X5-m7OG8snVH7bx9EzgOY9exM6U5Ug9mtc_A1uVTebkgNemA5GNsLhPW1QLdIkR6SHJz_kgPioxGjZ1v582VswhwjDaG1SVo7XWQM9_WTFWmXvAUX1PuZ0kOrCHh0FvJ-ibJIvOqkcAnlikWTZR5smbBNk-a-SB2sr4YpvJOuzSGgF8qu_ZsRiuud2CZnFa5oIwcmoRiIK4Yx1-jvVDZmKsnN4TGkfFmf4jg-Uf5bBkoIpzvzcX2MiqihRE1gMcuKGgL5asKO2SV"/>
+</div>
+</header>
+<main class="pt-20 pb-32 px-6 max-w-4xl mx-auto">
+<!-- Hero Section: Title & Algorithm Status -->
+<section class="mb-10">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 mb-4">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<span class="text-[10px] font-headline font-bold uppercase tracking-widest text-primary">Engine Active v4.2</span>
+</div>
+<h2 class="text-4xl md:text-5xl font-headline font-extrabold tracking-[-0.03em] leading-tight mb-4">
+                How the <span class="text-primary italic">Algorithm</span> Works
+            </h2>
+<p class="text-on-surface-variant max-w-xl text-lg leading-relaxed">
+                KINETIC isn't a guessing game. It's a high-velocity compute engine processing live SportyBet streams to find statistical anomalies before the market reacts.
+            </p>
+</section>
+<!-- Bento Grid: Logic Breakout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+<!-- Weighting Factors: The Core Table -->
+<div class="md:col-span-8 bg-surface-container-low rounded-xl p-6 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-8 opacity-5">
+<span class="material-symbols-outlined text-[120px]" data-icon="settings_ethernet">settings_ethernet</span>
+</div>
+<h3 class="font-headline font-bold text-xl uppercase tracking-tight mb-8">Weighting Factors</h3>
+<div class="space-y-8">
+<!-- Factor 1 -->
+<div>
+<div class="flex justify-between items-end mb-3">
+<div>
+<span class="block text-xs font-bold text-primary uppercase tracking-widest mb-1">Momentum</span>
+<span class="text-lg font-headline font-bold">Team Form</span>
+</div>
+<span class="text-3xl font-headline font-black text-primary italic">40%</span>
+</div>
+<div class="h-1 w-full bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full w-[40%] bg-primary shadow-[0_0_12px_rgba(84,226,69,0.4)]"></div>
+</div>
+</div>
+<!-- Factor 2 -->
+<div>
+<div class="flex justify-between items-end mb-3">
+<div>
+<span class="block text-xs font-bold text-secondary uppercase tracking-widest mb-1">Volatility</span>
+<span class="text-lg font-headline font-bold">Market Movement</span>
+</div>
+<span class="text-3xl font-headline font-black text-secondary italic">25%</span>
+</div>
+<div class="h-1 w-full bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full w-[25%] bg-secondary"></div>
+</div>
+</div>
+<!-- Factor 3 -->
+<div>
+<div class="flex justify-between items-end mb-3">
+<div>
+<span class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Legacy</span>
+<span class="text-lg font-headline font-bold">Historical H2H</span>
+</div>
+<span class="text-3xl font-headline font-black text-on-surface italic">20%</span>
+</div>
+<div class="h-1 w-full bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full w-[20%] bg-on-surface-variant"></div>
+</div>
+</div>
+<!-- Factor 4 -->
+<div>
+<div class="flex justify-between items-end mb-3">
+<div>
+<span class="block text-xs font-bold text-tertiary uppercase tracking-widest mb-1">Personnel</span>
+<span class="text-lg font-headline font-bold">Player Injuries</span>
+</div>
+<span class="text-3xl font-headline font-black text-tertiary italic">15%</span>
+</div>
+<div class="h-1 w-full bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full w-[15%] bg-tertiary"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Deep Scan Metric: Small Bento Cell -->
+<div class="md:col-span-4 flex flex-col gap-4">
+<div class="bg-surface-container-high rounded-xl p-5 flex-1 border border-white/5">
+<span class="material-symbols-outlined text-primary mb-3" data-icon="hub">hub</span>
+<h4 class="font-headline font-bold text-sm uppercase mb-2">Neural Net</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                        Processes over 14,000 data points per second from global liquidity pools.
+                    </p>
+</div>
+<div class="bg-primary rounded-xl p-5 flex-1 flex flex-col justify-between">
+<h4 class="font-headline font-bold text-on-primary text-sm uppercase leading-none">Confidence Threshold</h4>
+<div class="mt-4">
+<span class="text-4xl font-headline font-black text-on-primary">82<span class="text-xl">%</span></span>
+<p class="text-[10px] text-on-primary/70 uppercase font-bold tracking-tighter">Minimum Signal Lock</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Explanation Section -->
+<section class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+<div class="space-y-6">
+<h3 class="font-headline font-bold text-2xl tracking-tight">Pattern Identification</h3>
+<p class="text-on-surface-variant leading-relaxed font-light">
+                    Our logic is optimized specifically for the <span class="text-white font-medium">SportyBet platform architecture</span>. Unlike general models, KINETIC identifies "Lag Arbitrage"—where live odds for a specific team haven't caught up to on-field momentum shifts captured by our sensors.
+                </p>
+<p class="text-on-surface-variant leading-relaxed font-light">
+                    By cross-referencing team defensive structures against historical injury impacts, we pinpoint high-probability "Overs" and "Straight Wins" before the oddsmakers adjust the spread.
+                </p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant/20 p-6 rounded-xl">
+<h4 class="font-headline font-bold text-xs uppercase tracking-widest text-primary mb-4">Command Terminal</h4>
+<div class="space-y-2 font-mono text-[10px] text-on-surface-variant">
+<div class="flex gap-2">
+<span class="text-primary">&gt;</span>
+<span>ANALYZING PREMIER_LEAGUE_MATCH_442...</span>
+</div>
+<div class="flex gap-2">
+<span class="text-primary">&gt;</span>
+<span>CROSS_REFERENCING_H2H_PATTERNS... SUCCESS</span>
+</div>
+<div class="flex gap-2">
+<span class="text-primary">&gt;</span>
+<span class="text-white">ALERT: LATE_ODDS_DRIFT_DETECTED (2.4 -&gt; 2.65)</span>
+</div>
+<div class="flex gap-2">
+<span class="text-primary">&gt;</span>
+<span>SIGNAL_LOCK: 89.4% CONFIDENCE</span>
+</div>
+<div class="flex gap-2 mt-4">
+<span class="animate-pulse h-2 w-1 bg-primary"></span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar Component -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 h-20 pb-safe bg-[#111318]/80 backdrop-blur-xl shadow-[0_-4px_20px_rgba(84,226,69,0.06)] border-t border-white/5">
+<!-- Dashboard -->
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-[#54E245] transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="dashboard">dashboard</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider">Dashboard</span>
+</a>
+<!-- Analysis -->
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-[#54E245] transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="analytics">analytics</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider">Analysis</span>
+</a>
+<!-- Insights (Active) -->
+<a class="flex flex-col items-center justify-center text-[#54E245] bg-[#54E245]/10 rounded-xl py-1 px-3 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="lightbulb" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider">Insights</span>
+</a>
+<!-- History -->
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-[#54E245] transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="history">history</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider">History</span>
+</a>
+</nav>
+</body></html>

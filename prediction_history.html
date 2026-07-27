@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "outline-variant": "#3d4a38",
+              "on-primary-fixed": "#002200",
+              "tertiary-fixed": "#ffdcc3",
+              "on-error-container": "#ffdad6",
+              "on-background": "#e2e2e8",
+              "surface-container-highest": "#333539",
+              "on-secondary-fixed-variant": "#004493",
+              "on-tertiary-fixed-variant": "#6e3900",
+              "tertiary-fixed-dim": "#ffb77d",
+              "on-primary": "#003a01",
+              "secondary-container": "#4a8eff",
+              "secondary-fixed": "#d8e2ff",
+              "surface-tint": "#54e245",
+              "background": "#111318",
+              "inverse-primary": "#006e03",
+              "outline": "#87957f",
+              "tertiary": "#ffb77d",
+              "on-tertiary-container": "#482400",
+              "on-secondary": "#002e68",
+              "primary-container": "#00ad08",
+              "on-primary-fixed-variant": "#005301",
+              "on-secondary-fixed": "#001a41",
+              "surface-dim": "#111318",
+              "on-primary-container": "#003601",
+              "on-tertiary": "#4d2600",
+              "primary-fixed": "#76ff63",
+              "surface-container": "#1e2024",
+              "primary-fixed-dim": "#54e245",
+              "secondary-fixed-dim": "#adc7ff",
+              "surface-container-low": "#1a1c20",
+              "surface-container-high": "#282a2e",
+              "on-tertiary-fixed": "#2f1500",
+              "on-surface-variant": "#bccbb4",
+              "error-container": "#93000a",
+              "secondary": "#adc7ff",
+              "inverse-on-surface": "#2f3035",
+              "tertiary-container": "#e07a00",
+              "inverse-surface": "#e2e2e8",
+              "on-secondary-container": "#00285b",
+              "on-error": "#690005",
+              "surface": "#111318",
+              "surface-container-lowest": "#0c0e12",
+              "surface-bright": "#37393e",
+              "primary": "#54e245",
+              "on-surface": "#e2e2e8",
+              "error": "#ffb4ab",
+              "surface-variant": "#333539"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-6 h-16 fixed top-0 z-50 bg-[#111318]">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#54E245]" data-icon="monitoring">monitoring</span>
+<h1 class="font-['Space_Grotesk'] font-bold tracking-tighter uppercase text-xl text-[#54E245] tracking-[-0.02em]">KINETIC</h1>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden ring-1 ring-primary/20">
+<img class="w-full h-full object-cover" data-alt="User profile avatar looking professional" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQPh46bikFGehIspf7RbJjWrZBj1SF2zB0O3popHX699KSLPPpXO6eGpfPFi97B61_tQA-7DRrgTD6iVIb9GwfOA1uXz-xp2R1PINKbZG6ifzwjonY7hzpYBZWo5IoIq0aT7kM5Gi6nO7LhVHHk2GKtvTGSXuQMwo531yeyAvaDrirSV0eNNQ4qudtMswU5wFZubq36SuGdz3S3LPAvmB4jLu7iUs8SMuwW_UjTj5T8xbKwT7mM8lVATvbyUaQlVfZotbu2nbxymxE"/>
+</div>
+</header>
+<main class="pt-20 pb-28 px-4 md:px-8 max-w-5xl mx-auto">
+<!-- Accuracy Hero Section -->
+<section class="mb-10">
+<div class="bg-surface-container-low p-8 rounded-xl relative overflow-hidden flex flex-col md:flex-row justify-between items-center gap-8">
+<!-- Abstract BG Pattern -->
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary blur-[100px]"></div>
+<div class="absolute bottom-0 left-0 w-48 h-48 bg-secondary blur-[80px]"></div>
+</div>
+<div class="relative z-10 text-center md:text-left">
+<h2 class="font-headline text-on-surface-variant uppercase tracking-widest text-xs mb-2">Predictive Performance</h2>
+<div class="flex items-baseline gap-2">
+<span class="font-headline text-6xl font-bold tracking-tighter text-on-surface">78.4%</span>
+<span class="text-primary font-bold text-lg uppercase tracking-tight">Accuracy</span>
+</div>
+<p class="text-on-surface-variant text-sm mt-4 max-w-xs">Aggregated success rate across all analyzed high-velocity market events in the last 30 days.</p>
+</div>
+<div class="relative z-10 flex gap-4">
+<div class="bg-surface-container-high p-4 rounded-lg flex flex-col items-center justify-center min-w-[100px]">
+<span class="font-headline text-2xl font-bold text-primary">142</span>
+<span class="text-[10px] uppercase tracking-widest text-on-surface-variant font-semibold">Wins</span>
+</div>
+<div class="bg-surface-container-high p-4 rounded-lg flex flex-col items-center justify-center min-w-[100px]">
+<span class="font-headline text-2xl font-bold text-error">39</span>
+<span class="text-[10px] uppercase tracking-widest text-on-surface-variant font-semibold">Losses</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Prediction List Header -->
+<div class="flex items-center justify-between mb-6 px-2">
+<h3 class="font-headline text-xl font-bold tracking-tight text-on-surface">Past Predictions</h3>
+<button class="text-xs font-label uppercase tracking-widest text-primary hover:opacity-80 transition-opacity flex items-center gap-2">
+<span>Filter By Date</span>
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+</button>
+</div>
+<!-- History Items Grid -->
+<div class="grid grid-cols-1 gap-4">
+<!-- Item 1: Won -->
+<div class="bg-surface-container-high rounded-lg p-5 flex flex-col md:flex-row md:items-center gap-6 relative group transition-all duration-200">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary rounded-l-lg opacity-80"></div>
+<div class="flex-1 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+<!-- Teams -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between md:justify-start gap-4">
+<span class="font-headline font-bold text-on-surface">Manchester City</span>
+<span class="font-headline font-bold text-primary tracking-tighter">3</span>
+</div>
+<div class="flex items-center justify-between md:justify-start gap-4">
+<span class="font-headline font-bold text-on-surface">Real Madrid</span>
+<span class="font-headline font-bold text-primary tracking-tighter">1</span>
+</div>
+<span class="text-[10px] text-on-surface-variant uppercase font-medium mt-1">Champions League • May 14</span>
+</div>
+<!-- Prediction -->
+<div class="flex flex-col md:items-center">
+<span class="text-[10px] text-on-surface-variant uppercase tracking-widest mb-1 font-semibold">Prediction Made</span>
+<span class="font-headline text-on-surface font-bold">Over 2.5 Goals</span>
+</div>
+<!-- Market/Odds -->
+<div class="flex flex-col md:items-center">
+<span class="text-[10px] text-on-surface-variant uppercase tracking-widest mb-1 font-semibold">Odd Factor</span>
+<span class="font-headline text-on-surface font-bold">1.85x</span>
+</div>
+</div>
+<!-- Result -->
+<div class="flex items-center justify-between md:flex-col md:justify-center md:border-l border-white/5 md:pl-8 min-w-[100px]">
+<span class="md:hidden text-[10px] text-on-surface-variant uppercase tracking-widest font-semibold">Result</span>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-[10px] uppercase font-bold text-primary tracking-widest mt-1">Won</span>
+</div>
+</div>
+</div>
+<!-- Item 2: Lost -->
+<div class="bg-surface-container-high rounded-lg p-5 flex flex-col md:flex-row md:items-center gap-6 relative group transition-all duration-200">
+<div class="absolute top-0 left-0 w-1 h-full bg-error rounded-l-lg opacity-80"></div>
+<div class="flex-1 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between md:justify-start gap-4">
+<span class="font-headline font-bold text-on-surface">Los Angeles Lakers</span>
+<span class="font-headline font-bold text-on-surface tracking-tighter">102</span>
+</div>
+<div class="flex items-center justify-between md:justify-start gap-4">
+<span class="font-headline font-bold text-on-surface">Denver Nuggets</span>
+<span class="font-headline font-bold text-on-surface tracking-tighter">115</span>
+</div>
+<span class="text-[10px] text-on-surface-variant uppercase font-medium mt-1">NBA Finals • May 12</span>
+</div>
+<div class="flex flex-col md:items-center">
+<span class="text-[10px] text-on-surface-variant uppercase tracking-widest mb-1 font-semibold">Prediction Made</span>
+<span class="font-headline text-on-surface font-bold">Lakers ML</span>
+</div>
+<div class="flex flex-col md:items-center">
+<span class="text-[10px] text-on-surface-variant uppercase tracking-widest mb-1 font-semibold">Odd Factor</span>
+<span class="font-headline text-on-surface font-bold">2.10x</span>
+</div>
+</div>
+<div class="flex items-center justify-between md:flex-col md:justify-center md:border-l border-white/5 md:pl-8 min-w-[100px]">
+<span class="md:hidden text-[10px] text-on-surface-variant uppercase tracking-widest font-semibold">Result</span>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-error text-3xl" data-icon="cancel" style="font-variation-settings: 'FILL' 1;">cancel</span>
+<span class="text-[10px] uppercase font-bold text-error tracking-widest mt-1">Lost</span>
+</div>
+</div>
+</div>
+<!-- Item 3: Won -->
+<div class="bg-surface-container-high rounded-lg p-5 flex flex-col md:flex-row md:items-center gap-6 relative group transition-all duration-200">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary rounded-l-lg opacity-80"></div>
+<div class="flex-1 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between md:justify-start gap-4">
+<span class="font-headline font-bold text-on-surface">Ferrari Team (Leclerc)</span>
+<span class="font-headline font-bold text-primary tracking-tighter">P1</span>
+</div>
+<div class="flex items-center justify-between md:justify-start gap-4">
+<span class="font-headline font-bold text-on-surface">Red Bull (Verstappen)</span>
+<span class="font-headline font-bold text-primary tracking-tighter">P2</span>
+</div>
+<span class="text-[10px] text-on-surface-variant uppercase font-medium mt-1">Monaco GP • May 10</span>
+</div>
+<div class="flex flex-col md:items-center">
+<span class="text-[10px] text-on-surface-variant uppercase tracking-widest mb-1 font-semibold">Prediction Made</span>
+<span class="font-headline text-on-surface font-bold">Podium Finish</span>
+</div>
+<div class="flex flex-col md:items-center">
+<span class="text-[10px] text-on-surface-variant uppercase tracking-widest mb-1 font-semibold">Odd Factor</span>
+<span class="font-headline text-on-surface font-bold">1.40x</span>
+</div>
+</div>
+<div class="flex items-center justify-between md:flex-col md:justify-center md:border-l border-white/5 md:pl-8 min-w-[100px]">
+<span class="md:hidden text-[10px] text-on-surface-variant uppercase tracking-widest font-semibold">Result</span>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-[10px] uppercase font-bold text-primary tracking-widest mt-1">Won</span>
+</div>
+</div>
+</div>
+<!-- Item 4: Won (Asymmetric Data View) -->
+<div class="bg-surface-container-high rounded-lg p-5 flex flex-col md:flex-row md:items-center gap-6 relative group transition-all duration-200">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary rounded-l-lg opacity-80"></div>
+<div class="flex-1 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between md:justify-start gap-4">
+<span class="font-headline font-bold text-on-surface">Novak Djokovic</span>
+<span class="font-headline font-bold text-primary tracking-tighter">3</span>
+</div>
+<div class="flex items-center justify-between md:justify-start gap-4">
+<span class="font-headline font-bold text-on-surface">Carlos Alcaraz</span>
+<span class="font-headline font-bold text-primary tracking-tighter">2</span>
+</div>
+<span class="text-[10px] text-on-surface-variant uppercase font-medium mt-1">Roland Garros • May 08</span>
+</div>
+<div class="flex flex-col md:items-center">
+<span class="text-[10px] text-on-surface-variant uppercase tracking-widest mb-1 font-semibold">Prediction Made</span>
+<span class="font-headline text-on-surface font-bold">Over 3.5 Sets</span>
+</div>
+<div class="flex flex-col md:items-center">
+<span class="text-[10px] text-on-surface-variant uppercase tracking-widest mb-1 font-semibold">Odd Factor</span>
+<span class="font-headline text-on-surface font-bold">1.95x</span>
+</div>
+</div>
+<div class="flex items-center justify-between md:flex-col md:justify-center md:border-l border-white/5 md:pl-8 min-w-[100px]">
+<span class="md:hidden text-[10px] text-on-surface-variant uppercase tracking-widest font-semibold">Result</span>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-[10px] uppercase font-bold text-primary tracking-widest mt-1">Won</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Load More Section -->
+<div class="mt-8 flex justify-center">
+<button class="bg-surface-container-low text-on-surface-variant px-8 py-3 rounded-lg text-xs font-label uppercase tracking-widest hover:bg-surface-container-high transition-colors">
+                Load Full History
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 h-20 pb-safe bg-[#111318]/80 backdrop-blur-xl border-t border-white/5 shadow-[0_-4px_20px_rgba(84,226,69,0.06)]">
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-[#54E245] transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="dashboard">dashboard</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-[#54E245] transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="analytics">analytics</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider">Analysis</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-[#54E245] transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="lightbulb">lightbulb</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider">Insights</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#54E245] bg-[#54E245]/10 rounded-xl py-1 px-3 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="history">history</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider">History</span>
+</a>
+</nav>
+</body></html>

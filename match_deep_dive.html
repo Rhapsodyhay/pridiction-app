@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KINETIC | Match Analysis</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&amp;family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "outline-variant": "#3d4a38",
+                        "on-primary-fixed": "#002200",
+                        "tertiary-fixed": "#ffdcc3",
+                        "on-error-container": "#ffdad6",
+                        "on-background": "#e2e2e8",
+                        "surface-container-highest": "#333539",
+                        "on-secondary-fixed-variant": "#004493",
+                        "on-tertiary-fixed-variant": "#6e3900",
+                        "tertiary-fixed-dim": "#ffb77d",
+                        "on-primary": "#003a01",
+                        "secondary-container": "#4a8eff",
+                        "secondary-fixed": "#d8e2ff",
+                        "surface-tint": "#54e245",
+                        "background": "#111318",
+                        "inverse-primary": "#006e03",
+                        "outline": "#87957f",
+                        "tertiary": "#ffb77d",
+                        "on-tertiary-container": "#482400",
+                        "on-secondary": "#002e68",
+                        "primary-container": "#00ad08",
+                        "on-primary-fixed-variant": "#005301",
+                        "on-secondary-fixed": "#001a41",
+                        "surface-dim": "#111318",
+                        "on-primary-container": "#003601",
+                        "on-tertiary": "#4d2600",
+                        "primary-fixed": "#76ff63",
+                        "surface-container": "#1e2024",
+                        "primary-fixed-dim": "#54e245",
+                        "secondary-fixed-dim": "#adc7ff",
+                        "surface-container-low": "#1a1c20",
+                        "surface-container-high": "#282a2e",
+                        "on-tertiary-fixed": "#2f1500",
+                        "on-surface-variant": "#bccbb4",
+                        "error-container": "#93000a",
+                        "secondary": "#adc7ff",
+                        "inverse-on-surface": "#2f3035",
+                        "tertiary-container": "#e07a00",
+                        "inverse-surface": "#e2e2e8",
+                        "on-secondary-container": "#00285b",
+                        "on-error": "#690005",
+                        "surface": "#111318",
+                        "surface-container-lowest": "#0c0e12",
+                        "surface-bright": "#37393e",
+                        "primary": "#54e245",
+                        "on-surface": "#e2e2e8",
+                        "error": "#ffb4ab",
+                        "surface-variant": "#333539"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #111318;
+            color: #e2e2e8;
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-6 h-16 fixed top-0 z-50 bg-[#111318]">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#54E245]" data-icon="monitoring">monitoring</span>
+<h1 class="font-['Space_Grotesk'] font-bold tracking-tighter uppercase text-xl text-[#54E245] tracking-[-0.02em]">KINETIC</h1>
+</div>
+<div class="h-8 w-8 rounded-full overflow-hidden bg-surface-container-highest flex items-center justify-center hover:opacity-80 transition-opacity cursor-pointer">
+<img alt="User" class="w-full h-full object-cover" data-alt="User profile avatar circle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqIiS4Bemv1gvQTlIHtW2NVch-wdeLOaJ9-P8HSXwmX9Dh7bJ465-NNjNeW2kznc_tbfnJyz8QNHO6f9OLtBDfvWl7VOI7ZkCtrL30ysaId2alyi5bIu5_LpJ74ybgobzbxjqEBbUka3d-08BRgt0Mzn9gSWAZwk9dawfSASmJFSvv0ReOdS9spocpmb4JhNpGIdjhiOhItytdWDQNhlHZZr5QTo-4eoQoGGwamk4p0aNRJ9Hbr8WZ2vov1n1JCPjOgR-vOg-KiSbm"/>
+</div>
+</header>
+<main class="pt-20 px-4 md:px-8 max-w-7xl mx-auto space-y-6">
+<!-- Match Header Section -->
+<section class="relative overflow-hidden rounded-xl bg-surface-container-low p-6 md:p-10 border-l-4 border-primary">
+<div class="absolute top-0 right-0 p-8 opacity-10">
+<span class="material-symbols-outlined text-9xl" style="font-variation-settings: 'wght' 700;">sports_soccer</span>
+</div>
+<div class="relative z-10 flex flex-col md:flex-row justify-between items-center gap-8">
+<!-- Team 1 -->
+<div class="flex flex-col items-center md:items-end text-center md:text-right space-y-3">
+<div class="w-20 h-20 bg-surface-container-highest rounded-full flex items-center justify-center p-2 shadow-xl">
+<img class="w-16 h-16 object-contain" data-alt="Manchester City football club crest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD419y1Fg607YjwwGk_jU8bni7tpRqi9pVRC6OdKg2mb9-DWEN2ZIdz5UsiLwLyIrZ60ZLf8VF11H8A7Tcxadk3P5-5XpzpEH-M3BHbkGd4Rtw4DwE--Dy9PBIayAOXsNnzcWyOmPUcBBzvjrHys0ZEq4s-4_Mr5CWBx8EheOyD3_zIpo6NCeJKvErpa_A0sLAbfJLKeFW5_CEczO9_ldOV1s_dhw9bte_lnwkXml347j1L5Ua4uqWnj3EchGr-ckP-2sxUCRBx7qyM"/>
+</div>
+<div>
+<h2 class="font-headline font-bold text-2xl tracking-tighter">MANCHESTER CITY</h2>
+<p class="text-xs font-label uppercase tracking-widest text-slate-400">Home • Premier League</p>
+</div>
+</div>
+<!-- Match Time -->
+<div class="flex flex-col items-center justify-center">
+<div class="bg-surface-container-high px-4 py-1 rounded-full text-primary font-headline font-bold tracking-tighter text-sm mb-2">LIVE IN 42'</div>
+<div class="font-headline font-black text-5xl tracking-tighter flex items-center gap-4">
+<span>20:00</span>
+</div>
+<div class="text-xs font-label text-slate-500 mt-2 uppercase tracking-tighter">Etihad Stadium</div>
+</div>
+<!-- Team 2 -->
+<div class="flex flex-col items-center md:items-start text-center md:text-left space-y-3">
+<div class="w-20 h-20 bg-surface-container-highest rounded-full flex items-center justify-center p-2 shadow-xl">
+<img class="w-16 h-16 object-contain" data-alt="Arsenal football club crest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgaErKy7wnJ5rZEDP3m780jBPI0fyIyiTedhA87xgDcIjZxXD2RFOyQut8t5-Y5ojUywFHgcVgMsqwCi9cXX9XxW4N-BvcKdqVHqK32-9BuykZkNfFbZFX2_U51Of7NK9l1RaGfJ13PBB3adubuqg2CI3u-NIqe0tVlUgW7XKslxUMkTOEQzyr6XQAvy_J-i4TQSJt4MrYeklEcWEsh0oL5l9wanHrHvzUgf174tQ6o6Rt0N6kwOcR-zWHn199aYKsi5ltgb-F6pCb"/>
+</div>
+<div>
+<h2 class="font-headline font-bold text-2xl tracking-tighter">ARSENAL FC</h2>
+<p class="text-xs font-label uppercase tracking-widest text-slate-400">Away • 1st in Table</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid Analysis -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Prediction Card -->
+<div class="md:col-span-7 bg-surface-container-high rounded-xl p-6 relative overflow-hidden flex flex-col justify-between">
+<div class="flex justify-between items-start mb-8">
+<div>
+<h3 class="font-headline font-bold text-lg text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                            KINETIC AI PREDICTION
+                        </h3>
+<p class="text-sm text-slate-400 font-body">Probability based on 10,000 simulations</p>
+</div>
+<div class="text-right">
+<span class="text-4xl font-headline font-black text-primary">72%</span>
+<p class="text-[10px] font-label uppercase text-slate-500 tracking-widest">Home Win Confidence</p>
+</div>
+</div>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between text-xs font-label uppercase mb-2">
+<span class="text-primary font-bold">Predicted Outcome: Home Win</span>
+<span class="text-slate-500">Draw 18% | Away 10%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-lowest rounded-full overflow-hidden flex">
+<div class="h-full bg-primary" style="width: 72%"></div>
+<div class="h-full bg-surface-variant" style="width: 18%"></div>
+<div class="h-full bg-slate-700" style="width: 10%"></div>
+</div>
+</div>
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary font-headline font-extrabold py-3 rounded-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-all">
+                        VIEW DEEP STATS <span class="material-symbols-outlined text-sm">trending_up</span>
+</button>
+</div>
+</div>
+<!-- Recent Form -->
+<div class="md:col-span-5 bg-surface-container-high rounded-xl p-6">
+<h3 class="font-headline font-bold text-lg mb-6">FORM ANALYTICS</h3>
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img class="w-6 h-6 object-contain" data-alt="Man City crest small" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcXqu6X0y0qXwHe8XYuV7GHL5sODMRwG3GzqaU5wIPskkaAUlcogQ3VgR5giGgW2uYcZEGC0gO1MP2SzdxQYrWdipeDH-hSi8GiuHWfhhpjs91mCwRgUiwaBOYPD3Tq0M12mmUrYVX1X07knhCy42ziKp3bYgMESZ-tTUevzsiWeH4po-QIkMq7ph_8CtFzJDzB0yZdXxxyRlDlYd-Wkn1AVE5lwfcSyCzu949vNDWiliWQyUIYvUy_fKoh99yd8r8lyG-LFAjuQS0"/>
+<span class="font-headline font-bold text-sm tracking-tight">MCI</span>
+</div>
+<div class="flex gap-1.5">
+<span class="w-7 h-7 flex items-center justify-center bg-primary/20 text-primary border border-primary/30 text-[10px] font-bold rounded">W</span>
+<span class="w-7 h-7 flex items-center justify-center bg-primary/20 text-primary border border-primary/30 text-[10px] font-bold rounded">W</span>
+<span class="w-7 h-7 flex items-center justify-center bg-slate-800 text-slate-400 border border-slate-700 text-[10px] font-bold rounded">D</span>
+<span class="w-7 h-7 flex items-center justify-center bg-error/10 text-error border border-error/30 text-[10px] font-bold rounded">L</span>
+<span class="w-7 h-7 flex items-center justify-center bg-primary/20 text-primary border border-primary/30 text-[10px] font-bold rounded">W</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img class="w-6 h-6 object-contain" data-alt="Arsenal crest small" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCydZ0Mf37wtMODtG_WEBx8SQXpShNpDhzt9cmv4EKGtVm8JDoZ5deC8t_w_T78BsvCdA7SPm4qium81fxxGTSmOAmDHOmj3m8omVg2F5qNls1O9VELpWRC8cWEVUFDsZHz8oFiM06mLXrFK6aInZiSJYFKp3WkivGOQVDyGorFOm-YUEGpeYfPWx4pZNyJ3fPjS4N8cS0b6xip_zU5TPvLCjazmEuEOnh2TigLtcKQoHjb3z5Sw1dEVUTxiUtqJoAV-yYp6EQjGEKK"/>
+<span class="font-headline font-bold text-sm tracking-tight">ARS</span>
+</div>
+<div class="flex gap-1.5">
+<span class="w-7 h-7 flex items-center justify-center bg-primary/20 text-primary border border-primary/30 text-[10px] font-bold rounded">W</span>
+<span class="w-7 h-7 flex items-center justify-center bg-primary/20 text-primary border border-primary/30 text-[10px] font-bold rounded">W</span>
+<span class="w-7 h-7 flex items-center justify-center bg-primary/20 text-primary border border-primary/30 text-[10px] font-bold rounded">W</span>
+<span class="w-7 h-7 flex items-center justify-center bg-slate-800 text-slate-400 border border-slate-700 text-[10px] font-bold rounded">D</span>
+<span class="w-7 h-7 flex items-center justify-center bg-primary/20 text-primary border border-primary/30 text-[10px] font-bold rounded">W</span>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-white/5">
+<div class="flex justify-between text-xs text-slate-400 font-label uppercase">
+<span>Avg. Goals (Last 5)</span>
+<span class="text-on-surface font-bold">2.4 — 2.1</span>
+</div>
+</div>
+</div>
+<!-- Head-to-Head Section -->
+<div class="md:col-span-8 bg-surface-container-high rounded-xl p-6">
+<h3 class="font-headline font-bold text-lg mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-500" data-icon="compare_arrows">compare_arrows</span>
+                    HEAD-TO-HEAD HISTORY
+                </h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="text-[10px] font-label text-slate-500 uppercase tracking-widest border-b border-white/5">
+<tr>
+<th class="pb-4 font-medium">DATE</th>
+<th class="pb-4 font-medium">COMPETITION</th>
+<th class="pb-4 font-medium">MATCH</th>
+<th class="pb-4 font-medium text-right">SCORE</th>
+</tr>
+</thead>
+<tbody class="text-sm font-body divide-y divide-white/5">
+<tr class="group hover:bg-white/5">
+<td class="py-4 text-slate-400">Mar 31, 2024</td>
+<td class="py-4 font-medium text-slate-500">Premier League</td>
+<td class="py-4 font-bold">MCI vs ARS</td>
+<td class="py-4 text-right font-headline font-bold">0 - 0</td>
+</tr>
+<tr class="group hover:bg-white/5">
+<td class="py-4 text-slate-400">Oct 08, 2023</td>
+<td class="py-4 font-medium text-slate-500">Premier League</td>
+<td class="py-4 font-bold">ARS vs MCI</td>
+<td class="py-4 text-right font-headline font-bold text-error">1 - 0</td>
+</tr>
+<tr class="group hover:bg-white/5">
+<td class="py-4 text-slate-400">Apr 26, 2023</td>
+<td class="py-4 font-medium text-slate-500">Premier League</td>
+<td class="py-4 font-bold">MCI vs ARS</td>
+<td class="py-4 text-right font-headline font-bold text-primary">4 - 1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Key Absences -->
+<div class="md:col-span-4 bg-surface-container-high rounded-xl p-6">
+<h3 class="font-headline font-bold text-lg mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-error" data-icon="medical_services">medical_services</span>
+                    SQUAD HEALTH
+                </h3>
+<div class="space-y-4">
+<div class="bg-surface-container-low p-3 rounded-lg border-l-2 border-error">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-[10px] font-label uppercase text-slate-500 tracking-tight">Manchester City</p>
+<p class="font-body font-bold text-sm">Kevin De Bruyne</p>
+</div>
+<span class="text-[10px] font-bold text-error bg-error/10 px-2 py-0.5 rounded">OUT</span>
+</div>
+<p class="text-xs text-slate-400 mt-1">Hamstring Injury (4-6 weeks)</p>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg border-l-2 border-tertiary">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-[10px] font-label uppercase text-slate-500 tracking-tight">Arsenal FC</p>
+<p class="font-body font-bold text-sm">Martin Ødegaard</p>
+</div>
+<span class="text-[10px] font-bold text-tertiary bg-tertiary/10 px-2 py-0.5 rounded">DOUBT</span>
+</div>
+<p class="text-xs text-slate-400 mt-1">Ankle Strain (Late fitness test)</p>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg border-l-2 border-error">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-[10px] font-label uppercase text-slate-500 tracking-tight">Arsenal FC</p>
+<p class="font-body font-bold text-sm">Oleksandr Zinchenko</p>
+</div>
+<span class="text-[10px] font-bold text-error bg-error/10 px-2 py-0.5 rounded">OUT</span>
+</div>
+<p class="text-xs text-slate-400 mt-1">Calf Muscle Tear</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 h-20 pb-safe bg-[#111318]/80 backdrop-blur-xl shadow-[0_-4px_20px_rgba(84,226,69,0.06)] border-t border-white/5">
+<div class="flex flex-col items-center justify-center text-slate-500 hover:text-[#54E245] transition-colors cursor-pointer active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider mt-1">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#54E245] bg-[#54E245]/10 rounded-xl py-1 px-3 active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="analytics" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider mt-1">Analysis</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 hover:text-[#54E245] transition-colors cursor-pointer active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="lightbulb">lightbulb</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider mt-1">Insights</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 hover:text-[#54E245] transition-colors cursor-pointer active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider mt-1">History</span>
+</div>
+</nav>
+</body></html>

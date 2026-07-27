@@ -1,0 +1,162 @@
+# Enhanced Dashboard Command Center - Code Breakdown
+
+This document provides the separated code for the **Enhanced Dashboard Command Center** screen. You can also view the full integrated source directly by clicking the **</> View Code** button in the top toolbar while the screen is selected.
+
+---
+
+## 1. HTML Structure (index.html)
+The layout uses a mobile-first approach with semantic sections for the wallet, top picks, live locks, and analytic performance.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kinetic Command Center</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Space Grotesk & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Material Symbols -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#0A0B0E] text-white font-['Inter'] pb-24">
+
+    <!-- Top App Bar -->
+    <header class="fixed top-0 left-0 w-full h-16 bg-[#111318] flex justify-between items-center px-6 z-50 border-b border-white/5">
+        <div class="flex items-center gap-2 text-[#54E245]">
+            <span class="material-symbols-outlined font-bold">monitoring</span>
+            <h1 class="font-['Space_Grotesk'] font-bold tracking-tighter uppercase text-xl">KINETIC</h1>
+        </div>
+        <div class="flex items-center gap-4">
+            <span class="material-symbols-outlined text-slate-400">search</span>
+            <div class="w-8 h-8 rounded-full bg-slate-700 overflow-hidden border border-white/10">
+                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=100&q=80" alt="Profile">
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-20 px-4 space-y-6">
+        
+        <!-- Bankroll Section -->
+        <section class="grid grid-cols-2 gap-4">
+            <div class="bg-[#15171C] p-4 rounded-xl border border-white/5">
+                <div class="flex justify-between items-start mb-2">
+                    <span class="text-[10px] text-slate-400 uppercase font-bold tracking-widest">Wallet Balance</span>
+                    <span class="material-symbols-outlined text-[#54E245] text-sm">account_balance_wallet</span>
+                </div>
+                <div class="text-xl font-bold font-['Space_Grotesk']">₦45,250.00</div>
+                <div class="text-[10px] text-[#54E245] mt-1 flex items-center gap-1">
+                    <span class="material-symbols-outlined text-xs">trending_up</span> +14.2% today
+                </div>
+            </div>
+            <div class="bg-[#15171C] p-4 rounded-xl border border-white/5">
+                <div class="flex justify-between items-start mb-2">
+                    <span class="text-[10px] text-slate-400 uppercase font-bold tracking-widest">Rec. Stake</span>
+                    <span class="material-symbols-outlined text-orange-400 text-sm">grid_view</span>
+                </div>
+                <div class="text-xl font-bold font-['Space_Grotesk']">₦2,260.00</div>
+                <div class="text-[10px] text-slate-500 mt-1">5% Bankroll (Unit Size)</div>
+            </div>
+        </section>
+
+        <!-- High Probability Section -->
+        <section>
+            <div class="flex justify-between items-end mb-4">
+                <div>
+                    <h2 class="text-xl font-bold font-['Space_Grotesk'] tracking-tight">High Probability</h2>
+                    <p class="text-[10px] text-slate-500 uppercase font-bold tracking-widest">Top Algorithmic Picks</p>
+                </div>
+                <a href="#" class="text-[#54E245] text-[11px] font-bold uppercase tracking-wider">View All</a>
+            </div>
+            
+            <!-- Match Card -->
+            <div class="bg-[#15171C] p-5 rounded-2xl border border-white/5 relative overflow-hidden">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex flex-col items-center gap-2">
+                        <div class="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center border border-orange-500/30">
+                            <img src="https://logo.clearbit.com/manutd.com" class="w-8 h-8 object-contain" alt="MUN">
+                        </div>
+                        <span class="text-[10px] font-bold text-slate-300">MUN</span>
+                    </div>
+                    <div class="italic text-slate-600 font-serif text-sm">vs</div>
+                    <div class="flex flex-col items-center gap-2">
+                        <div class="relative">
+                            <div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10">
+                                <img src="https://logo.clearbit.com/liverpoolfc.com" class="w-8 h-8 object-contain" alt="LIV">
+                            </div>
+                            <span class="absolute -top-2 -right-2 bg-[#54E245] text-[#0A0B0E] text-[8px] font-black px-1.5 py-0.5 rounded-full">LIVE</span>
+                        </div>
+                        <span class="text-[10px] font-bold text-slate-300">LIV</span>
+                    </div>
+                </div>
+                <div class="flex justify-between items-end">
+                    <span class="text-[10px] text-slate-500 uppercase font-bold tracking-widest">Confidence</span>
+                    <span class="text-2xl font-black text-[#54E245] font-['Space_Grotesk']">92%</span>
+                </div>
+                <div class="w-full h-1 bg-white/5 rounded-full mt-2">
+                    <div class="h-full bg-[#54E245] rounded-full shadow-[0_0_10px_rgba(84,226,69,0.4)]" style="width: 92%"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Daily Power Parlay -->
+        <section class="bg-[#15171C] rounded-2xl border border-[#54E245]/20 p-5 border-l-4 border-l-[#54E245]">
+            <div class="flex justify-between items-start mb-4">
+                <div>
+                    <span class="text-[9px] text-[#54E245] font-black uppercase tracking-widest">System AI Suggested</span>
+                    <h3 class="text-lg font-bold font-['Space_Grotesk'] leading-none mt-1">DAILY POWER PARLAY</h3>
+                </div>
+                <div class="text-right">
+                    <div class="text-xl font-bold text-[#54E245]">12.45</div>
+                    <div class="text-[8px] text-slate-500 font-bold uppercase tracking-widest">Total Odds</div>
+                </div>
+            </div>
+            
+            <div class="space-y-2 mb-6">
+                <div class="flex justify-between items-center py-2 border-b border-white/5">
+                    <span class="text-xs text-slate-300">Real Madrid ML</span>
+                    <span class="text-xs font-bold text-[#54E245]">1.55</span>
+                </div>
+                <div class="flex justify-between items-center py-2 border-b border-white/5">
+                    <span class="text-xs text-slate-300">Man City Over 2.5</span>
+                    <span class="text-xs font-bold text-[#54E245]">1.90</span>
+                </div>
+                <div class="flex justify-between items-center py-2 border-b border-white/5">
+                    <span class="text-xs text-slate-300">Lakers +4.5 Spread</span>
+                    <span class="text-xs font-bold text-[#54E245]">4.20</span>
+                </div>
+            </div>
+            
+            <button class="w-full bg-[#54E245] text-[#0A0B0E] font-black py-4 rounded-xl flex items-center justify-center gap-2 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined text-xl">shopping_cart</span>
+                ADD TO SPORTYBET SLIP
+            </button>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-0 left-0 w-full h-20 bg-[#111318]/80 backdrop-blur-xl border-t border-white/5 flex justify-around items-center px-4 z-50">
+        <a href="#" class="flex flex-col items-center gap-1 text-[#54E245] bg-[#54E245]/10 py-2 px-4 rounded-xl">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="text-[9px] font-bold uppercase tracking-wider">Dashboard</span>
+        </a>
+        <a href="#" class="flex flex-col items-center gap-1 text-slate-500">
+            <span class="material-symbols-outlined">analytics</span>
+            <span class="text-[9px] font-bold uppercase tracking-wider">Analysis</span>
+        </a>
+        <a href="#" class="flex flex-col items-center gap-1 text-slate-500">
+            <span class="material-symbols-outlined">lightbulb</span>
+            <span class="text-[9px] font-bold uppercase tracking-wider">Insights</span>
+        </a>
+        <a href="#" class="flex flex-col items-center gap-1 text-slate-500">
+            <span class="material-symbols-outlined">history</span>
+            <span class="text-[9px] font-bold uppercase tracking-wider">History</span>
+        </a>
+    </nav>
+
+</body>
+</html>

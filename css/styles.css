@@ -1,0 +1,48 @@
+/* Design System Variables & Global Styles */
+:root {
+  --primary: #54E245; /* Neon Kinetic Green */
+  --bg-dark: #0A0B0E;
+  --surface-light: #15171C;
+  --surface-border: rgba(255, 255, 255, 0.05);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-dark);
+  color: white;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: #2D3036;
+  border-radius: 10px;
+}
+
+/* Typography Overrides */
+h1, h2, h3, .font-kinetic {
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Utility Animations */
+@keyframes pulse-glow {
+  0% { box-shadow: 0 0 5px rgba(84,226,69,0.2); }
+  50% { box-shadow: 0 0 20px rgba(84,226,69,0.5); }
+  100% { box-shadow: 0 0 5px rgba(84,226,69,0.2); }
+}
+
+.glow-active {
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+/* Mobile-Specific Bottom Nav Padding */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
